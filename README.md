@@ -2,7 +2,7 @@
 
 When rain fails, does a Kenyan market's maize price follow its **own county's rain**, or rain in the **breadbasket counties** that grow the country's surplus?
 
-Many studies link local rainfall to local prices. This project tests both at once, because a market such as Nairobi or Mombasa buys most of its maize from elsewhere.
+Earlier work on Kenya has either linked local rain to prices or studied how prices move between markets. This project tests both rain sources together, because a market such as Nairobi or Mombasa is a deficit market that depends on maize from elsewhere. The [literature review](LITERATURE.md) sets out what is already known and how far this question is new.
 
 ![Maize price response to rainfall by market group](figures/impulse_responses.png)
 
@@ -59,11 +59,14 @@ pip install -r requirements.txt
 
 ## Next steps
 
-1. Download the raw data directly from the original publishers (see `data/SOURCES.md`).
-2. Add more markets to improve power.
-3. Weight breadbasket rain by county maize production.
-4. Add Uganda and Tanzania rainfall.
-5. Address the failed placebo by modelling the price cycle directly.
+1. Read the closest Kenyan paper, which could not be accessed (see [LITERATURE.md](LITERATURE.md)).
+2. Download the raw data directly from the original publishers (see `data/SOURCES.md`).
+3. Add more markets to improve power.
+4. Add lagged rain and a wild cluster bootstrap.
+5. Weight breadbasket rain by county maize production.
+6. Add Uganda, Tanzania and Ethiopia rainfall.
+7. Control for government maize policy and fuel prices.
+8. Address the failed placebo by modelling the price cycle directly.
 
 ## Related work
 
