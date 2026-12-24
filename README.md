@@ -4,8 +4,6 @@ When rain fails, does a Kenyan market's maize price follow its **own county's ra
 
 Earlier work on Kenya has either linked local rain to prices or studied how prices move between markets. This project tests both rain sources together, because a market such as Nairobi or Mombasa is a deficit market that depends on maize from elsewhere. The [literature review](LITERATURE.md) sets out what is already known and how far this question is new.
 
-![Maize price response to rainfall by market group](figures/impulse_responses.png)
-
 ## Current finding
 
 **These data cannot tell whether local or breadbasket rain matters more.** An earlier version of this project leaned towards breadbasket rain. That lead disappeared once earlier rain was controlled for.
@@ -20,7 +18,9 @@ P-values here use a wild cluster bootstrap by year. The [placebo diagnosis](docs
 
 ## First version results
 
-The tables below are kept as a record of the first version.
+The figure and tables below are kept as a record of the first version.
+
+![Maize price response to rainfall by market group](figures/impulse_responses.png)
 
 **The first version favoured breadbasket rain, but did not prove it.** These are monthly data from 14 markets, mid-2006 to mid-2024.
 
