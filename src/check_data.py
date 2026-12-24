@@ -4,7 +4,7 @@ import sqlite3
 import pandas as pd
 
 from build_panel import prices
-from config import RAW, ROOT
+from config import RAINFALL, ROOT
 
 SEASON_DAYS = 184  # March to August
 
@@ -20,9 +20,9 @@ def query(name):
 
 def rainfall_comparison():
     """County table against an independent CHIRPS extraction for Machakos (Google Earth Engine)."""
-    r = pd.read_csv(RAW / "chirps_monthly_county.csv")
-    r = r[(r.county == "Machakos") & r.month.between(3, 8)]
-    table = (r.groupby("year").rainfall_mm.sum() / SEASON_DAYS).rename("county_table")
+    r = pd.read_csv(RAINFALL, parse_dates=["date"])
+    r = r[(r.county == "Machakos") & r.date.dt.month.between(3, 8)]
+    table = (r.groupby(r.date.dt.year.rename("year")).rainfall_mm.sum() / SEASON_DAYS).rename("county_table")
     ref = pd.read_csv(ROOT / "data/reference/machakos_chirps_check.csv").set_index("year").mm_per_day
     out = pd.concat([ref.rename("reference"), table], axis=1, join="inner")
     out["ratio"] = out.county_table / out.reference

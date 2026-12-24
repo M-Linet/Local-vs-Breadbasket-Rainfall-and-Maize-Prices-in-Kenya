@@ -2,6 +2,7 @@
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RAW, PROC, RES, FIG = ROOT/"data/raw", ROOT/"data/processed", ROOT/"results", ROOT/"figures"
+RAINFALL = PROC/"rainfall_monthly_county.csv"   # written by build_rainfall.py
 BREADBASKET = ["Trans Nzoia", "Uasin Gishu", "Nakuru", "Narok", "Bungoma"]
 BASELINE = (1991, 2020)      # rainfall climatology
 SPI_WINDOW = 6               # months: spans the main maize growing season

@@ -1,14 +1,24 @@
 # Data quality findings
 
-Reproduce with `python src/check_data.py`. These checks look only at the inputs. No regression was rerun with changed data.
+Reproduce with `python src/check_data.py`. Apart from the comparison in section 1, these checks look only at the inputs.
 
-## 1. The county rainfall table is about half what it should be
+## 1. The first rainfall table was too low (fixed)
 
-For Machakos, March to August, the table gives 42% to 49% of the rainfall in a separate CHIRPS extraction for 2015 to 2025.
+The copied county table held 27% to 59% of the rainfall in the original WFP file, depending on the county. It has been replaced.
 
-**Effect on the published result: probably small, but not proven.** The two series rise and fall together (correlation 0.997), and the rainfall index measures unusual seasons, not total rain. This was checked for one county only.
+- For Machakos, the new table is within 10% of a separate CHIRPS extraction in every year from 2015 to 2025.
+- The old table was wrong in scale but not in pattern. Its monthly correlation with the original is at least 0.99 in every county checked.
 
-**Action:** replace the table. `test_rainfall_magnitude` is marked as an expected failure and will force an update once the data are fixed.
+**Effect on the published result: almost none.** The rainfall index measures how unusual a season is for that county, so a constant scale error mostly cancels out. The first version was rerun with only the rainfall changed.
+
+| Outside the breadbasket | Old rainfall | Original rainfall |
+|---|---|---|
+| Breadbasket rain | -4.8% (p = 0.056) | -4.8% (p = 0.057) |
+| Local rain | -0.1% (p = 0.96) | 0.0% (p = 0.99) |
+| Difference | -4.6 points (p = 0.29) | -4.7 points (p = 0.29) |
+| Placebo, difference | 6.4 points (p = 0.025) | 6.3 points (p = 0.029) |
+
+The placebo still fails, so better rainfall data did not solve that problem.
 
 ## 2. Some price changes come from switching series, not from the market
 

@@ -42,7 +42,7 @@ def spi(rain, window):
     return out
 
 def rainfall(window=SPI_WINDOW):
-    r = pd.read_csv(RAW/"chirps_monthly_county.csv", parse_dates=["date"])
+    r = pd.read_csv(RAINFALL, parse_dates=["date"])
     w = r.pivot(index="date", columns="county", values="rainfall_mm").sort_index()
     s = {c: spi(w[c], window) for c in {v[0] for v in MARKETS.values()}}
     s = pd.DataFrame(s); s.index = s.index.to_period("M")

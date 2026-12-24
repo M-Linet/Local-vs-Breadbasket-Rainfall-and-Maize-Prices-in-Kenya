@@ -12,27 +12,27 @@ Earlier work on Kenya has either linked local rain to prices or studied how pric
 
 | Outside the breadbasket (11 markets) | Price change 3–9 months after rain 1 SD above normal | Standard error | p-value |
 |---|---|---:|---:|
-| Breadbasket rain | **-4.8%** | 2.5 | 0.056 |
-| Local rain | -0.1% | 2.6 | 0.96 |
-| Difference | -4.6 points | 4.4 | 0.29 |
+| Breadbasket rain | **-4.8%** | 2.5 | 0.057 |
+| Local rain | 0.0% | 2.6 | 0.99 |
+| Difference | -4.7 points | 4.4 | 0.29 |
 
 - Breadbasket rain has the larger coefficient in all nine specifications in `results/robustness.csv`, not counting the placebo.
 - **The difference between the two rains is not statistically significant**, so this does not show that breadbasket rain matters more.
-- A year-shuffling test gives p = 0.099 for the breadbasket coefficient.
-- **The placebo fails.** Rain should not explain price changes from 7–13 months earlier, yet the local-versus-breadbasket gap does (p = 0.025). Price cycles may be contaminating these estimates, so treat them as associations, not causal effects.
+- A year-shuffling test gives p = 0.100 for the breadbasket coefficient.
+- **The placebo fails.** Rain should not explain price changes from 7–13 months earlier, yet the local-versus-breadbasket gap does (p = 0.029). Price cycles may be contaminating these estimates, so treat them as associations, not causal effects.
 
 By group, on the same 3–9 month window:
 
 | Group | Breadbasket rain | Year-shuffling p | Caution |
 |---|---|---:|---|
-| Breadbasket (Eldoret, Nakuru) | -6.5% | 0.11 | Breadbasket rain only, because the two rains are almost identical here |
+| Breadbasket (Eldoret, Nakuru) | -6.6% | 0.11 | Breadbasket rain only, because the two rains are almost identical here |
 | Urban deficit (Nairobi, Mombasa, Kisumu) | -5.2% | 0.18 | |
-| Semi-arid (Kitui, Kilifi, Kajiado) | -9.8% | 0.04 | Two of three markets cover only 2015–2020 |
+| Semi-arid (Kitui, Kilifi, Kajiado) | -9.9% | 0.04 | Two of three markets cover only 2015–2020 |
 | Arid and remote (6 markets) | -1.8% | 0.34 | Retail prices, while cities are wholesale |
 
 The smaller response in arid markets is a lead worth testing, but market remoteness and price type are mixed together in this sample.
 
-> **Data under review, December 2026.** The rainfall table holds about half the expected rainfall, and some price jumps come from switching between maize series. The results here have not been corrected yet. See [data quality](docs/data_quality.md) and the [analysis plan](docs/analysis_plan.md).
+> **Data update, December 2026.** Prices and rainfall now come from the original publishers, and the results barely changed. Some price jumps still come from switching between maize series, and this has not been corrected yet. See [data quality](docs/data_quality.md) and the [analysis plan](docs/analysis_plan.md).
 
 ## Method
 
@@ -62,7 +62,7 @@ pip install -r requirements.txt
 ## Next steps
 
 1. Read the closest Kenyan paper in full; only its abstract has been read (see [LITERATURE.md](LITERATURE.md)).
-2. Download the raw data directly from the original publishers (see [DATA_PROVENANCE.md](DATA_PROVENANCE.md)).
+2. Replace annual inflation with monthly CPI from KNBS (see [DATA_PROVENANCE.md](DATA_PROVENANCE.md)).
 3. Add more markets to improve power.
 4. Add lagged rain and a wild cluster bootstrap.
 5. Weight breadbasket rain by county maize production.
