@@ -32,6 +32,8 @@ By group, on the same 3–9 month window:
 
 The smaller response in arid markets is a lead worth testing, but market remoteness and price type are mixed together in this sample.
 
+> **Data under review, December 2026.** The rainfall table holds about half the expected rainfall, and some price jumps come from switching between maize series. The results here have not been corrected yet. See [data quality](docs/data_quality.md) and the [analysis plan](docs/analysis_plan.md).
+
 ## Method
 
 - **Outcome:** log real maize price change, averaged over months 3–9, by local projection (Jordà 2005).
@@ -59,8 +61,8 @@ pip install -r requirements.txt
 
 ## Next steps
 
-1. Read the closest Kenyan paper, which could not be accessed (see [LITERATURE.md](LITERATURE.md)).
-2. Download the raw data directly from the original publishers (see `data/SOURCES.md`).
+1. Read the closest Kenyan paper in full; only its abstract has been read (see [LITERATURE.md](LITERATURE.md)).
+2. Download the raw data directly from the original publishers (see [DATA_PROVENANCE.md](DATA_PROVENANCE.md)).
 3. Add more markets to improve power.
 4. Add lagged rain and a wild cluster bootstrap.
 5. Weight breadbasket rain by county maize production.
@@ -76,4 +78,4 @@ pip install -r requirements.txt
 
 ## Licence
 
-The code is released under the [MIT License](LICENSE). The MIT License does not cover the files in `data/raw/`, which keep their original terms. See [data/SOURCES.md](data/SOURCES.md).
+The code is released under the [MIT License](LICENSE). The MIT License does not cover the files in `data/raw/`, which keep their original terms. See [DATA_PROVENANCE.md](DATA_PROVENANCE.md).
