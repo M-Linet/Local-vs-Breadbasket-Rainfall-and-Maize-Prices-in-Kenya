@@ -3,7 +3,7 @@ import sqlite3
 
 import pandas as pd
 
-from build_panel import prices
+from build_panel import prices_first_version
 from config import RAINFALL, ROOT
 
 SEASON_DAYS = 184  # March to August
@@ -11,7 +11,7 @@ SEASON_DAYS = 184  # March to August
 
 def query(name):
     """Load the market-month prices into an in-memory database and run one file from sql/."""
-    p = prices()
+    p = prices_first_version()
     p["month"] = p.month.astype(str)
     with sqlite3.connect(":memory:") as db:
         p.to_sql("prices", db, index=False)

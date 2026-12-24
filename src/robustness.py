@@ -1,7 +1,7 @@
 """Core test on pooled non-breadbasket markets, sensitivity checks, and a placebo. Written after the pilot; exploratory."""
 import numpy as np, pandas as pd
 from config import *
-from build_panel import panel
+from build_panel import panel, prices_first_version
 from local_projections import frame, fit, permute
 
 def pooled(d, y="yavg"):
@@ -17,10 +17,10 @@ def run(name, d):
     u, s = pooled(d); s["variant"] = name; rows.append(s)
     return u
 
-base = panel(); d = frame(base)
+base = panel(source=prices_first_version); d = frame(base)
 u = run("main (SPI-6, real prices)", d)
 ri = permute(u, "pool")
-for w in (3, 9): run(f"SPI-{w}", frame(panel(w)))
+for w in (3, 9): run(f"SPI-{w}", frame(panel(w, prices_first_version)))
 n = base.copy(); n["lrp"] = np.log(n.kes_kg); run("nominal prices", frame(n))
 run("drop 2008", d[d.year != 2008])
 run("drop 2020 onward", d[d.year < 2020])

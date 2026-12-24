@@ -3,7 +3,8 @@ import numpy as np, pandas as pd
 from scipy import stats
 from config import *
 
-def prices():
+def maize_quotes():
+    """Every maize quote for the study markets, in shillings per kg."""
     d = pd.read_csv(RAW/"wfp_food_prices_ken.csv", low_memory=False)
     d = d[d.date.astype(str).str.match(r"\d{4}-")].copy()
     d["price"] = d.price.astype(float)
@@ -13,10 +14,30 @@ def prices():
     d = d[d.pricetype == d.want]
     d["kes_kg"] = np.where(d.unit == "90 KG", d.price/90, d.price)
     d["month"] = pd.to_datetime(d.date).dt.to_period("M")
-    # white-maize series preferred when both exist in a market-month
+    return d
+
+def prices_first_version():
+    """White maize where it exists, other maize where it does not. Kept to reproduce the first results."""
+    d = maize_quotes()
     d["rank"] = d.commodity.map({"Maize (white)":0, "Maize (white, dry)":1, "Maize":2})
     d = d.sort_values("rank").groupby(["market", "month"], as_index=False).first()
     return d[["market", "month", "commodity", "kes_kg"]]
+
+def prices():
+    """One main series per market. Others fill its missing months only after rescaling over a 12 month overlap."""
+    out = []
+    for market, g in maize_quotes().groupby("market"):
+        w = g.pivot_table(index="month", columns="commodity", values="kes_kg", aggfunc="first")
+        order = w.count().sort_values(ascending=False).index
+        s = w[order[0]].dropna().to_frame("kes_kg"); s["commodity"] = order[0]
+        main = s.kes_kg.copy()
+        for other in order[1:]:
+            x = w[other].dropna(); both = main.index.intersection(x.index)
+            if len(both) < MIN_OVERLAP: continue
+            add = x[~x.index.isin(s.index)]*(main[both]/x[both]).median()
+            s = pd.concat([s, add.to_frame("kes_kg").assign(commodity=other)])
+        s["market"] = market; out.append(s.rename_axis("month").reset_index())
+    return pd.concat(out).sort_values(["market", "month"])[["market", "month", "commodity", "kes_kg"]].reset_index(drop=True)
 
 def cpi_monthly():
     """Chain World Bank annual inflation (via FRED) into an index, 2010 = 100, anchored mid-year."""
@@ -49,8 +70,8 @@ def rainfall(window=SPI_WINDOW):
     b = w[BREADBASKET].mean(axis=1); bs = spi(b, window); bs.index = bs.index.to_period("M")
     return s, bs.rename("spi_basket")
 
-def panel(window=SPI_WINDOW):
-    p = prices()
+def panel(window=SPI_WINDOW, source=prices):
+    p = source()
     p = p.merge(cpi_monthly(), left_on="month", right_index=True)
     p["lrp"] = np.log(p.kes_kg/p.cpi*100)
     # drop isolated bad prints: >60% away from the market's 13-month centred median

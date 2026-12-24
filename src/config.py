@@ -7,6 +7,7 @@ BREADBASKET = ["Trans Nzoia", "Uasin Gishu", "Nakuru", "Narok", "Bungoma"]
 BASELINE = (1991, 2020)      # rainfall climatology
 SPI_WINDOW = 6               # months: spans the main maize growing season
 HORIZONS = range(0, 13)
+MIN_OVERLAP = 12              # months two price series must share before one can extend the other
 MIN_MONTHS = 60              # minimum observed months for a market to enter
 # market name -> (county, group, price type)
 MARKETS = {

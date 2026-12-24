@@ -6,9 +6,23 @@ Earlier work on Kenya has either linked local rain to prices or studied how pric
 
 ![Maize price response to rainfall by market group](figures/impulse_responses.png)
 
-## Main result
+## Current finding
 
-**Early evidence favours breadbasket rain, but this is not proven.** These are monthly data from 14 markets, mid-2006 to mid-2024.
+**These data cannot tell whether local or breadbasket rain matters more.** An earlier version of this project leaned towards breadbasket rain. That lead disappeared once earlier rain was controlled for.
+
+| Outside the breadbasket (11 markets) | First version | Revised |
+|---|---:|---:|
+| Breadbasket rain | -4.8% | -2.2% |
+| Local rain | 0.0% | -2.6% |
+| Difference | -4.7 points (p = 0.31) | 0.4 points (p = 0.93) |
+
+P-values here use a wild cluster bootstrap by year. The [placebo diagnosis](docs/placebo_diagnosis.md) explains what changed and why. Production weights and monthly inflation are still to be added.
+
+## First version results
+
+The tables below are kept as a record of the first version.
+
+**The first version favoured breadbasket rain, but did not prove it.** These are monthly data from 14 markets, mid-2006 to mid-2024.
 
 | Outside the breadbasket (11 markets) | Price change 3–9 months after rain 1 SD above normal | Standard error | p-value |
 |---|---|---:|---:|
@@ -32,7 +46,7 @@ By group, on the same 3–9 month window:
 
 The smaller response in arid markets is a lead worth testing, but market remoteness and price type are mixed together in this sample.
 
-> **Data update, December 2026.** Prices and rainfall now come from the original publishers, and the results barely changed. Some price jumps still come from switching between maize series, and this has not been corrected yet. See [data quality](docs/data_quality.md) and the [analysis plan](docs/analysis_plan.md).
+> **Data update, December 2026.** Prices and rainfall now come from the original publishers. See [data quality](docs/data_quality.md) and the [analysis plan](docs/analysis_plan.md).
 
 ## Method
 

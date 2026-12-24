@@ -1,6 +1,6 @@
 # Data quality findings
 
-Reproduce with `python src/check_data.py`. Apart from the comparison in section 1, these checks look only at the inputs.
+Reproduce with `python src/check_data.py`. Apart from the comparisons in sections 1 and 2, these checks look only at the inputs.
 
 ## 1. The first rainfall table was too low (fixed)
 
@@ -20,11 +20,13 @@ The copied county table held 27% to 59% of the rainfall in the original WFP file
 
 The placebo still fails, so better rainfall data did not solve that problem.
 
-## 2. Some price changes come from switching series, not from the market
+## 2. Some price changes came from switching series (fixed)
 
-The code takes white maize where it exists and other maize where it does not. This creates 22 switches across 8 markets. The price jumps 80% in Kisumu in February 2020, 49% in Marsabit and 43% in Garissa in December 2023. Some of this may be real, or may span missing months, but the current method cannot tell.
+The first version used white maize where it existed and other maize where it did not. This created 22 switches across 8 markets.
 
-**Action:** follow the rule in the [analysis plan](analysis_plan.md).
+Each market now has one main series. Another series fills its missing months only if the two share at least 12 months, after rescaling by their median price ratio. Four markets use more than one series: Eldoret, Kisumu, Mombasa and Nairobi.
+
+**Effect:** small. The main gap moves from -4.7 to -4.1 points. See the [placebo diagnosis](placebo_diagnosis.md).
 
 ## 3. More recent years add less than expected
 

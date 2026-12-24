@@ -2,7 +2,7 @@
 import numpy as np, pandas as pd, sys
 import statsmodels.api as sm
 from config import *
-from build_panel import panel
+from build_panel import panel, prices_first_version
 
 GROUPS = ["Breadbasket", "Urban deficit", "Semi-arid", "Arid and remote"]
 
@@ -61,7 +61,7 @@ def summary(d, label):
     return pd.DataFrame(rows)
 
 if __name__ == "__main__":
-    p = panel(); d = frame(p); RES.mkdir(exist_ok=True)
+    p = panel(source=prices_first_version); d = frame(p); RES.mkdir(exist_ok=True)
     s = summary(d, "main"); s.to_csv(RES/"main.csv", index=False)
     print(s[s.spec == "horse race"].round(3).to_string())
     irf = []
