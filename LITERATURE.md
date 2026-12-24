@@ -2,7 +2,7 @@
 
 **Question:** does a Kenyan market's maize price respond more to its own county's rain, or to rain in the surplus-producing counties?
 
-**Short answer:** the idea is not new, but a Kenya-specific version may still be open. Studies elsewhere already measure weather where crops are grown rather than where they are sold. I did not find a Kenyan study that puts local and surplus-area rain in the same price model. That is not proof none exists, and one closely related Kenyan paper (section 5) still needs to be read.
+**Short answer:** the idea is not new, but a Kenya-specific version may still be open. Studies elsewhere already measure weather where crops are grown rather than where they are sold. I did not find a Kenyan study that puts local and surplus-area rain in the same price model. That is not proof none exists, and one closely related Kenyan paper (section 5) has been read only in abstract.
 
 ## How this review was done
 
@@ -41,7 +41,9 @@ Kenyan market studies show the links this project relies on, but they do not inc
 
 ## 5. Kenyan work closest to this project
 
-- **Must read next:** *Assessing the impact of agricultural drought on maize prices in Kenya with the approach of the SPOT-VEGETATION NDVI remote sensing*, listed on [fofj.org](https://fofj.org/index_php/journal/article/view/246) and in the [University of Kassel repository](https://kobra.uni-kassel.de/items/d17a64a3-c5df-4180-b586-e32705252c0c/full). Both sites blocked access, so its authors, methods and findings are unknown here. It could overlap directly with this project.
+- **Must read in full:** [Shuaibu, Ogbodo, Wasige and Mashi (2016)](https://kobra.uni-kassel.de/handle/123456789/2016061350401) relate satellite vegetation to maize prices in five Kenyan markets. Only the abstract has been read. It reports a moderately strong link (0.67) between residual maize prices and global prices. Whether vegetation was measured around markets or in producing areas still has to be checked.
+- [Karanja, Jayne and Strasberg](https://tegemeo.egerton.ac.ke/images/_tegemeo_institute/downloads/publications/technical_reports/tr29%20maize%20productivity%20and%20impact%20of%20market%20liberalization%20in%20kenya.pdf) (Tegemeo Institute) model quarterly wholesale prices in eight Kenyan markets from 1985 to 1998. Each market has one rainfall series, from the nearest weather station, lagged two quarters. Rainfall was significantly negative in Nakuru and Nyeri, positive in Kisii, and not significant in the other five. Local and producing area rain were not compared.
+- [Rainfall and retail maize prices in Kenyan markets](https://github.com/lewmas9152/beem136-rainfall-maize) is a student project using WFP prices and CHIRPS rainfall at each market for 2006 to 2026. It does not test rain in producing areas.
 - [Compound Crisis Cascade: Kenya](https://github.com/MutwiriC/compound-crisis-cascade-kenya) finds a 2–3 month lag from county rainfall deficits to maize price spikes in high-vulnerability counties, and no signal in Nairobi or Kiambu. Testing only local rain could explain that urban result, which is the question this project asks.
 - [Kenya food price forecast](https://github.com/MghongoDev/kenya-food-price-forecast) uses rainfall around each market and finds only a modest forecasting gain.
 - [Kirui (2014)](https://repository.kippra.or.ke/server/api/core/bitstreams/deb7566a-485c-423e-b347-7721ff93b071/content) uses national data and finds a five-month lag from rain to maize supply. Supply is the outcome there, not market prices.
@@ -56,7 +58,7 @@ Kenyan market studies show the links this project relies on, but they do not inc
 
 ## What this changes in the project
 
-1. Read the Kenyan NDVI paper before making any novelty claim.
+1. Read Shuaibu et al. (2016) in full before making any novelty claim.
 2. Add lagged rain to the local projections.
 3. Add a wild cluster bootstrap.
 4. Add Uganda rainfall, and consider Ethiopian rainfall for northern markets.
@@ -86,7 +88,8 @@ Kenyan market studies show the links this project relies on, but they do not inc
 | Kirui (2014) | Full discussion paper |
 | Montiel Olea and Plagborg-Møller (2021) | Full paper; citation from the publisher |
 | Musyimia and Bauer (2016) | Extended abstract |
-| Kenyan NDVI paper | **Not accessed** |
+| Karanja, Jayne and Strasberg | Price model section |
+| Shuaibu et al. (2016) | Abstract only |
 
 ## References
 
