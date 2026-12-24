@@ -34,6 +34,16 @@ The placebo asks whether rain explains price changes 7 to 13 months **before** i
 - **If the local and breadbasket gap has p < 0.10 in the placebo**, the study makes no claim that rain moves prices. Results are presented as descriptive patterns.
 - **If it passes**, wording is still cautious, because policy, fuel and imports also matter.
 
+## Details settled before running (24 December 2026)
+
+The author approved the price series rule and the stopping rule. These gaps in the plan were filled before the corrected prices or the placebo diagnosis were run.
+
+- **Extending a series** covers months missing from the main series, before, after or inside it.
+- **Lagged rain** means the local and breadbasket indices 6 and 12 months earlier. The index covers six months, so these windows do not overlap.
+- **The placebo decision** uses the same controls and the same wild cluster bootstrap as the main model. The ordinary clustered p-value and the year shuffling p-value are reported beside it.
+- **Diagnosis checks:** persistence of rain from year to year, lagged rain as a control, reliability of the p-value with about 15 years, and the influence of single years.
+- Production weights and monthly CPI are not ready, so the placebo will be run again when they are added. That later run is the one that decides.
+
 ## Reported whatever the result
 
 - The original version and the corrected version, side by side
