@@ -18,15 +18,22 @@ The code takes white maize where it exists and other maize where it does not. Th
 
 ## 3. More recent years add less than expected
 
-The price file runs to September 2026, but most of the study's series stop earlier.
+The price file runs to November 2026, but most of the study's series stop earlier.
 
 | Last month | Markets |
 |---|---|
 | December 2020 | Kitui, Lodwar, Kajiado, Kilifi, Hola, Marigat |
 | November 2021 to April 2022 | Mombasa, Kisumu, Nairobi, Nakuru |
-| September 2024 to August 2026 | Marsabit, Mandera, Garissa, Eldoret |
+| September 2024 to November 2026 | Marsabit, Mandera, Garissa, Eldoret |
 
-Kangemi in Nairobi and Kibuye in Kisumu have wholesale prices from February 2021 to August 2026. They overlap the older city series by about a year, so they might extend them.
+Two newer wholesale series could in principle extend the cities, but neither meets the 12 month overlap rule in the analysis plan.
+
+| Older series | Newer series | Months in common | Agreement |
+|---|---|---|---|
+| Nairobi, maize | Kangemi, white dry maize | 10 | None (correlation 0.02) |
+| Kisumu, maize | Kibuye, white dry maize | 1 | Cannot be judged |
+
+**Consequence:** the city series end in 2021 or 2022. Garissa, Mandera and Marsabit end in December 2020, because their later prices are a different series with no months in common. Only Eldoret continues to 2026.
 
 ## 4. Gaps
 
