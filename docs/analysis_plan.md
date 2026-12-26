@@ -44,6 +44,16 @@ The author approved the price series rule and the stopping rule. These gaps in t
 - **Diagnosis checks:** persistence of rain from year to year, lagged rain as a control, reliability of the p-value with about 15 years, and the influence of single years.
 - Production weights and monthly CPI are not ready, so the placebo will be run again when they are added. That later run is the one that decides.
 
+## Final run, declared before running (26 December 2026)
+
+All planned inputs are now ready. The code is `src/final_analysis.py`.
+
+- **Prices:** corrected series, divided by a monthly index built from Central Bank of Kenya inflation
+- **Breadbasket rain:** weighted by average county maize output, 2020 to 2024
+- **Controls:** market by calendar month effects, three lags of price change, and rain 6 and 12 months earlier
+- **Decision:** the wild cluster bootstrap p-value for the placebo gap in this run. Below 0.10, results are described as patterns only.
+- **Also reported:** nominal prices, unweighted breadbasket rain, three and nine month rain, and leaving out each year. For nine month rain the earlier windows are 9 and 18 months, so they do not overlap.
+
 ## Reported whatever the result
 
 - The original version and the corrected version, side by side

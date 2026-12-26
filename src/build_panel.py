@@ -49,6 +49,32 @@ def cpi_monthly():
     idx = pd.period_range("2006-07", "2024-07", freq="M")   # no extrapolation past the anchors
     return np.exp(np.log(a).reindex(idx).interpolate()).rename("cpi")
 
+def cbk_inflation():
+    """Monthly 12-month inflation from the Central Bank of Kenya, with one published error corrected."""
+    d = pd.read_csv(RAW/"cbk_inflation_rates.csv")
+    d["month"] = pd.PeriodIndex(d.month, freq="M")
+    d = d.set_index("month")
+    # CBK lists June 2024 with its two columns swapped: inflation that month was 4.64%, not 6.22%
+    j = pd.Period("2024-06", freq="M")
+    d.loc[j] = d.loc[j, ["twelve_month_inflation", "annual_average_inflation"]].to_numpy()
+    return d
+
+def cpi_chained():
+    """Monthly price index built by chaining 12-month inflation from a flat 2004.
+
+    The flat start shifts each calendar month by a constant. Market by calendar month effects
+    remove constants like that, so the choice of start does not affect the estimates.
+    """
+    rate = cbk_inflation().twelve_month_inflation
+    level = {pd.Period(year=2004, month=m, freq="M"): 1.0 for m in range(1, 13)}
+    for t, g in rate.items(): level[t] = level[t-12]*(1+g/100)
+    return (100*pd.Series(level)).rename("cpi")
+
+def basket_weights():
+    """Average county maize output, 2020 to 2024, as shares."""
+    w = pd.read_csv(RAW/"knbs_maize_production_tonnes.csv").set_index("county").mean(axis=1)
+    return (w/w.sum())[BREADBASKET]
+
 def spi(rain, window):
     """Gamma-fitted SPI by calendar month, with a point mass at zero, on the fixed baseline."""
     tot = rain.rolling(window).sum()
@@ -62,17 +88,17 @@ def spi(rain, window):
         out[x.index] = stats.norm.ppf(np.clip(p, 1e-4, 1-1e-4))
     return out
 
-def rainfall(window=SPI_WINDOW):
+def rainfall(window=SPI_WINDOW, weighted=False):
     r = pd.read_csv(RAINFALL, parse_dates=["date"])
     w = r.pivot(index="date", columns="county", values="rainfall_mm").sort_index()
     s = {c: spi(w[c], window) for c in {v[0] for v in MARKETS.values()}}
     s = pd.DataFrame(s); s.index = s.index.to_period("M")
-    b = w[BREADBASKET].mean(axis=1); bs = spi(b, window); bs.index = bs.index.to_period("M")
+    b = (w[BREADBASKET]*basket_weights()).sum(axis=1) if weighted else w[BREADBASKET].mean(axis=1); bs = spi(b, window); bs.index = bs.index.to_period("M")
     return s, bs.rename("spi_basket")
 
-def panel(window=SPI_WINDOW, source=prices):
+def panel(window=SPI_WINDOW, source=prices, cpi=cpi_monthly, weighted=False):
     p = source()
-    p = p.merge(cpi_monthly(), left_on="month", right_index=True)
+    p = p.merge(cpi(), left_on="month", right_index=True)
     p["lrp"] = np.log(p.kes_kg/p.cpi*100)
     # drop isolated bad prints: >60% away from the market's 13-month centred median
     p = p.sort_values(["market", "month"])
@@ -80,7 +106,7 @@ def panel(window=SPI_WINDOW, source=prices):
     bad = (p.lrp-med).abs() > np.log(1.6); print("outliers dropped:", int(bad.sum()))
     p = p[~bad]
     n = p.groupby("market").month.transform("count"); p = p[n >= MIN_MONTHS]
-    s, bs = rainfall(window)
+    s, bs = rainfall(window, weighted)
     p["county"] = p.market.map(lambda m: MARKETS[m][0]); p["group"] = p.market.map(lambda m: MARKETS[m][1])
     p["spi_local"] = [s.at[m, c] for m, c in zip(p.month, p.county)]
     p["spi_basket"] = p.month.map(bs)

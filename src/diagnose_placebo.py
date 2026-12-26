@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 
-from build_panel import panel, prices, prices_first_version
+from build_panel import cpi_monthly, panel, prices, prices_first_version
 from config import RES
 from local_projections import frame
 
@@ -11,24 +11,24 @@ PRICE_LAGS = ["dl1", "dl2", "dl3"]
 RAIN_LAGS = ["local_6", "basket_6", "local_12", "basket_12"]
 
 
-def table(source):
-    d = frame(panel(source=source))
-    rain = panel_rain()
+def table(source, window=6, lags=(6, 12), cpi=cpi_monthly, weighted=False):
+    d = frame(panel(window, source, cpi, weighted))
+    rain = panel_rain(window, weighted)
     d["t"] = pd.PeriodIndex(d.t, freq="M")
     d["spi_local"] = [rain["local"].get((c, t), np.nan) for c, t in zip(d.market, d.t)]
     d["spi_basket"] = d.t.map(rain["basket"])
-    for k in (6, 12):
-        d[f"local_{k}"] = [rain["local"].get((c, t - k), np.nan) for c, t in zip(d.market, d.t)]
-        d[f"basket_{k}"] = (d.t - k).map(rain["basket"])
+    for name, k in zip((6, 12), lags):
+        d[f"local_{name}"] = [rain["local"].get((c, t - k), np.nan) for c, t in zip(d.market, d.t)]
+        d[f"basket_{name}"] = (d.t - k).map(rain["basket"])
     g = d.groupby("market").lrp
     d["ypre"] = g.shift(7) - g.shift(13)
     return d[(d.group != "Breadbasket") & d.lrp.notna()]  # same months as the first version
 
 
-def panel_rain():
+def panel_rain(window=6, weighted=False):
     from build_panel import rainfall
     from config import MARKETS
-    s, b = rainfall()
+    s, b = rainfall(window, weighted)
     local = {(m, t): v for m, (c, _, _) in MARKETS.items() for t, v in s[c].items()}
     return {"local": local, "basket": b}
 
@@ -77,12 +77,12 @@ def wild_bootstrap(X, Y, g, reps=4999, seed=11):
     return 100 * b, 100 * se, (hits + 1) / (reps + 1)
 
 
-def shuffle_years(d, y, controls, reps=1999, seed=11):
+def shuffle_years(d, y, controls, reps=1999, seed=11, weighted=False):
     """Move whole years of local and breadbasket rain together, keeping calendar months in place."""
     rng = np.random.default_rng(seed)
     X, Y, g, u = design(d, y, controls)
     obs = np.linalg.lstsq(X, Y, rcond=None)[0][0]
-    rain = panel_rain()
+    rain = panel_rain(weighted=weighted)
     years = np.unique(g)
     month = u.t.dt.month.to_numpy()
     k = np.unique(month)
