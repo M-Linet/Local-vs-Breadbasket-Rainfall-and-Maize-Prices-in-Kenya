@@ -4,6 +4,8 @@ Run on 24 December 2026, after the [analysis plan](analysis_plan.md) was fixed. 
 
 **The early evidence for breadbasket rain does not hold up.** Once earlier rain is controlled for, breadbasket and local rain have almost the same estimated effect, and neither is clearly different from zero.
 
+> **Final run, 26 December 2026: the placebo fails** (p = 0.079, limit 0.10). With monthly inflation and production weights added, the main gap is 1.0 points (p = 0.81). The provisional pass described below did not hold, so the study makes no causal claim. Figures are in `results/final.csv`.
+
 ## Results
 
 Markets outside the breadbasket. The gap is the breadbasket coefficient minus the local one, in percentage points.

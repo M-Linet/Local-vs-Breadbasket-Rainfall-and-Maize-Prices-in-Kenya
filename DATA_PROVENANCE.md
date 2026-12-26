@@ -1,6 +1,6 @@
 # Data provenance
 
-Status on 24 December 2026. **Prices and rainfall come from the original publishers. Annual inflation should still be replaced with monthly CPI from KNBS.**
+Status on 26 December 2026. The annual inflation file is kept only to reproduce the first version. The final run uses the monthly figures described below.
 
 | | Maize prices | Rainfall | Inflation |
 |---|---|---|---|
@@ -25,6 +25,21 @@ Status on 24 December 2026. **Prices and rainfall come from the original publish
 
 Each district code begins with the code of the county that contains it. For the 18 counties checked, the district areas add up to within 3% of the county area, except Turkana (15% smaller), Nairobi (15% larger) and Mombasa (41% larger). The last two are small, so whole pixels cover them poorly.
 
+## Inputs added for the final run
+
+| | Monthly inflation | County maize output |
+|---|---|---|
+| File | `data/raw/cbk_inflation_rates.csv` | `data/raw/knbs_maize_production_tonnes.csv` |
+| Publisher | [Central Bank of Kenya](https://www.centralbank.go.ke/inflation-rates/), using KNBS figures | KNBS, National Agriculture Production Report 2025, Annex 1 |
+| Obtained from | Copied from the table on the CBK website | Five counties copied from a [spreadsheet by Stats Kenya](https://github.com/Joy006-stack/kenya-maize-analysis). The 2023 and 2024 values match [Business Radar](https://businessradar.co.ke/top-maize-producing-counties-in-kenya/), which cites Annex 1 |
+| Acquired | 26 December 2026 | 26 December 2026 |
+| Period | January 2005 to November 2026 | 2020 to 2024; 2024 is provisional |
+| Checks | Each year of monthly rates is compared with the published annual average | Compared across two sources |
+
+**One correction.** CBK lists June 2024 with its two columns swapped. Inflation that month was 4.64%, and the annual average was 6.22%. The file keeps the published values and the code corrects them.
+
+The original KNBS report has not been opened, so the 2020 to 2022 maize figures rest on one secondary source.
+
 ## Change of price file
 
 The first version used a copy from [machange12/bei-smart](https://github.com/machange12/bei-smart). Compared with that copy, the HDX file has 1,135 more rows and lacks 32 rows for sugar, salt and wheat flour. Sixty prices differ. None of the maize prices shared by both files for the 14 study markets changed, apart from two new months for Eldoret. Rerunning the first version on the new file gives the same published results.
@@ -40,7 +55,7 @@ The first version used a copy from [machange12/bei-smart](https://github.com/mac
 2. Convert 90 kg bag prices to shillings per kilogram.
 3. Where a month has more than one maize series, prefer white maize.
 4. Remove prices more than 60% away from the market's 13 month median.
-5. Divide by a consumer price index interpolated from annual inflation.
+5. Divide by a consumer price index: chained from monthly inflation in the final run, interpolated from annual inflation in the first version.
 6. Add ten day rainfall to months and average districts to counties, weighted by pixel count. Preliminary and incomplete months are dropped.
 7. Convert six month rainfall totals to a standardised index, using 1991 to 2020 as the baseline.
 

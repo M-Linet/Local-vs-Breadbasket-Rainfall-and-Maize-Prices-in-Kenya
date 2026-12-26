@@ -108,6 +108,7 @@ def panel(window=SPI_WINDOW, source=prices, cpi=cpi_monthly, weighted=False):
     n = p.groupby("market").month.transform("count"); p = p[n >= MIN_MONTHS]
     s, bs = rainfall(window, weighted)
     p["county"] = p.market.map(lambda m: MARKETS[m][0]); p["group"] = p.market.map(lambda m: MARKETS[m][1])
+    s = s.reindex(pd.period_range(s.index.min(), max(s.index.max(), p.month.max()), freq="M"))  # prices can run past final rainfall
     p["spi_local"] = [s.at[m, c] for m, c in zip(p.month, p.county)]
     p["spi_basket"] = p.month.map(bs)
     return p

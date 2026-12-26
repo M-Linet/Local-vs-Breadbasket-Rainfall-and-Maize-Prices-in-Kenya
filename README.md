@@ -4,17 +4,29 @@ When rain fails, does a Kenyan market's maize price follow its **own county's ra
 
 Earlier work on Kenya has either linked local rain to prices or studied how prices move between markets. This project tests both rain sources together, because a market such as Nairobi or Mombasa is a deficit market that depends on maize from elsewhere. The [literature review](LITERATURE.md) sets out what is already known and how far this question is new.
 
-## Current finding
+## Finding
 
-**These data cannot tell whether local or breadbasket rain matters more.** An earlier version of this project leaned towards breadbasket rain. That lead disappeared once earlier rain was controlled for.
+**These data cannot tell whether local or breadbasket rain matters more for maize prices.** An early version of this project leaned towards breadbasket rain. That lead disappeared under stricter testing.
 
-| Outside the breadbasket (11 markets) | First version | Revised |
+![Estimated price response to breadbasket and local rain](figures/final_result.png)
+
+| 11 markets outside the breadbasket | First version | Final run |
 |---|---:|---:|
-| Breadbasket rain | -4.8% | -2.2% |
-| Local rain | 0.0% | -2.6% |
-| Difference | -4.7 points (p = 0.31) | 0.4 points (p = 0.93) |
+| Breadbasket rain | -4.8% | -1.7% |
+| Local rain | 0.0% | -2.7% |
+| Difference (points) | -4.7 | 1.0 |
+| p-value for the difference | 0.31 | 0.81 |
+| Placebo p-value | 0.07 | 0.08 |
 
-P-values here use a wild cluster bootstrap by year. The [placebo diagnosis](docs/placebo_diagnosis.md) explains what changed and why. Production weights and monthly inflation are still to be added.
+- **Prices tend to be lower after wetter seasons, but the estimates are too uncertain to rely on.** This describes a pattern. It is not evidence that rain caused it.
+- **The placebo test fails.** Rain should not be linked to price changes from before it fell. The [plan](docs/analysis_plan.md) set a limit of 0.10 before the final run, and the result was 0.08. As agreed in the plan, the study makes no causal claim.
+- **What changed the answer** was controlling for rain in earlier seasons. Better rainfall data, corrected price series, monthly inflation and production weights changed little.
+
+P-values use a wild cluster bootstrap by year, because all markets share the same breadbasket rain and there are only about 15 years of it. All variants are in `results/final.csv`, and the [placebo diagnosis](docs/placebo_diagnosis.md) gives the detail.
+
+### What this means for monitoring food prices
+
+Local rain and breadbasket rain should both be watched. This study gives no support for relying on one and ignoring the other.
 
 ## First version results
 
@@ -46,9 +58,9 @@ By group, on the same 3–9 month window:
 
 The smaller response in arid markets is a lead worth testing, but market remoteness and price type are mixed together in this sample.
 
-> **Data update, December 2026.** Prices and rainfall now come from the original publishers. See [data quality](docs/data_quality.md) and the [analysis plan](docs/analysis_plan.md).
-
 ## Method
+
+The first version is described here. The final run adds rain from 6 and 12 months earlier, monthly inflation, production weights and a stricter test. See the [analysis plan](docs/analysis_plan.md).
 
 - **Outcome:** log real maize price change, averaged over months 3–9, by local projection (Jordà 2005).
 - **Shock:** 6-month gamma SPI on a 1991–2020 baseline. Breadbasket rain averages Trans Nzoia, Uasin Gishu, Nakuru, Narok and Bungoma, unweighted.
@@ -61,10 +73,9 @@ The market list, market groups, shock, and 3–9 month outcome were set before t
 
 - About 15 years of independent rainfall variation, so power is low.
 - Local and breadbasket rain often move together (correlation 0.4–0.97).
-- Breadbasket rain is unweighted, because no county production weights are used yet.
 - Uganda and Tanzania supply is not modelled.
 - Most arid and semi-arid series stop in 2020.
-- Annual CPI is interpolated to months. Results are similar with nominal prices.
+- Production weights use 2020 to 2024 output, because earlier county figures were not available.
 
 ## Reproduce
 
@@ -75,14 +86,10 @@ pip install -r requirements.txt
 
 ## Next steps
 
-1. Read the closest Kenyan paper in full; only its abstract has been read (see [LITERATURE.md](LITERATURE.md)).
-2. Replace annual inflation with monthly CPI from KNBS (see [DATA_PROVENANCE.md](DATA_PROVENANCE.md)).
-3. Add more markets to improve power.
-4. Add lagged rain and a wild cluster bootstrap.
-5. Weight breadbasket rain by county maize production.
-6. Add Uganda, Tanzania and Ethiopia rainfall.
-7. Control for government maize policy and fuel prices.
-8. Address the failed placebo by modelling the price cycle directly.
+1. Read Shuaibu et al. (2016) in full; only the abstract has been read (see [LITERATURE.md](LITERATURE.md)).
+2. Add rainfall from Uganda, Tanzania and Ethiopia, which also supply Kenyan markets.
+3. Control for government maize policy and fuel prices.
+4. Study why prices and later rain are linked, for example through longer price cycles.
 
 ## Related work
 
